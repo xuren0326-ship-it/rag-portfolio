@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.index
+*.faiss
+chunks.json
+*.db
+*.log

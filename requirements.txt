@@ -1,0 +1,5 @@
+rank_bm25
+jieba
+openai
+sentence-transformers
+faiss-cpu
