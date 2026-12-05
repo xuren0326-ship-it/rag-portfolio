@@ -8,7 +8,7 @@
     python -m venv .venv
     # Linux / WSL: source .venv/bin/activate
     # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-    python -m pip install jieba rank_bm25 openai
+    python -m pip install "setuptools<81" jieba rank_bm25 openai
     python main.py --mode bm25 --dry
 
 输入「怎么避免外部接口一直等」，再输入 q 退出。演示语料为本仓库新写的公开示例，不含私人知识库。
@@ -18,3 +18,14 @@
 
 ## 可选生成
 先自行启动 Ollama 并准备模型，再运行 python main.py --mode bm25。需要时设 OLLAMA_BASE_URL（例如 http://127.0.0.1:11434/v1）和 OLLAMA_MODEL。默认建议使用本地模型；换外部服务会把检索文本交给该服务，请勿用私人语料测试。
+## 演示检索结果
+
+在离线环境用仓库自带的两份示例文档和十道评测题运行 `python eval.py`：
+
+| 检索方式 | Hit@1 | Hit@3 |
+| --- | ---: | ---: |
+| BM25 | 9/10 | 10/10 |
+| 向量 | 8/10 | 10/10 |
+| 混合 | 9/10 | 10/10 |
+
+Hit@k 指前 k 条结果中包含预设答案片段。这个小样本只验证三种检索路径可跑通，不代表混合检索一定更准，也未测模型生成质量。
